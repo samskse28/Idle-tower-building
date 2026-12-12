@@ -8,32 +8,72 @@
 </head>
 <body>
   <main class="game">
-    <h1>Башня мечты</h1>
-    <p class="subtitle">Добывай камень и строй выше!</p>
+    <section id="menu" class="screen menu-screen">
+      <div class="menu-tools">
+        <button id="languageButton" class="icon-button" aria-label="Переключить язык">A</button>
+        <button id="soundButton" class="icon-button" aria-label="Переключить звук">🔊</button>
+      </div>
 
-    <section class="stats">
-      <div>🪨 Камень: <strong id="stone">0</strong></div>
-      <div>🏗️ Этажи: <strong id="floors">0</strong></div>
-      <div>⛏️ Шахта: <strong id="mineLevel">1</strong></div>
+      <div class="menu-content">
+        <h1>БАШНЯ<br>МЕЧТЫ</h1>
+        <button id="startButton" class="big-button">НАЧАТЬ</button>
+        <button id="aboutButton" class="small-button">ОБ ИГРЕ</button>
+        <p id="menuMessage" aria-live="polite"></p>
+      </div>
+
+      <div class="menu-footer">Строй выше — развивай свой город!</div>
     </section>
 
-    <section class="scene">
-      <div class="cloud cloud-one">☁️</div>
-      <div class="cloud cloud-two">☁️</div>
-      <div id="tower" class="tower"></div>
-      <div class="ground"></div>
-    </section>
+    <section id="gameScreen" class="screen game-screen hidden">
+      <header class="top-bar">
+        <button id="boostButton" class="top-button">УЛУЧШЕНИЯ</button>
+        <div class="coin-counter">🪨 Камень: <strong id="stone">0</strong></div>
+        <button id="marketButton" class="top-button">МАГАЗИН</button>
+        <button id="menuButton" class="icon-button menu-button" aria-label="В меню">☰</button>
+      </header>
 
-    <section class="buttons">
-      <button id="mineButton">⛏️ Добыть камень</button>
-      <button id="buildButton">🧱 Построить этаж — 10 камня</button>
-      <button id="upgradeButton">⚙️ Улучшить шахту — 25 камня</button>
-    </section>
+      <div class="game-world">
+        <div class="sun">☀️</div>
+        <div class="cloud cloud-left">☁️</div>
+        <div class="cloud cloud-right">☁️</div>
 
-    <p id="message" aria-live="polite">Шахта добывает 1 камень каждые 2 секунды.</p>
+        <div class="world-label">
+          <span id="floorLabel">Строим этаж 1</span>
+          <div class="progress-track">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="mine-side">⛏️</div>
+
+        <div class="tower-area">
+          <div id="tower" class="tower"></div>
+          <div class="tower-base"></div>
+          <div class="door">🚪</div>
+          <div class="window">🪟</div>
+        </div>
+
+        <div class="crane">🏗️</div>
+
+        <div class="forest" aria-label="Лес">
+          <span>🌳</span><span>🌲</span><span>🌳</span>
+          <span>🌲</span><span>🌳</span><span>🌲</span>
+        </div>
+
+        <div class="worker worker-one">👷</div>
+        <div class="worker worker-two">👷</div>
+        <div class="ground"></div>
+      </div>
+
+      <footer class="controls">
+        <button id="mineButton" class="action-button">⛏️ Добыть камень</button>
+        <button id="buildButton" class="action-button">🧱 Построить этаж — 10</button>
+        <button id="upgradeButton" class="action-button">⚙️ Улучшить шахту — 25</button>
+        <p id="gameMessage" aria-live="polite">Шахта добывает камень автоматически.</p>
+      </footer>
+    </section>
   </main>
 
   <script src="game.js"></script>
 </body>
 </html>
-
