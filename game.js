@@ -2,29 +2,65 @@ let stone = 0;
 let floors = 0;
 let mineLevel = 1;
 
+const menu = document.querySelector("#menu");
+const gameScreen = document.querySelector("#gameScreen");
+const menuMessage = document.querySelector("#menuMessage");
+const gameMessage = document.querySelector("#gameMessage");
+
 const stoneText = document.querySelector("#stone");
-const floorsText = document.querySelector("#floors");
-const mineLevelText = document.querySelector("#mineLevel");
+const floorLabel = document.querySelector("#floorLabel");
+const progressBar = document.querySelector("#progressBar");
 const tower = document.querySelector("#tower");
-const message = document.querySelector("#message");
 
 const mineButton = document.querySelector("#mineButton");
 const buildButton = document.querySelector("#buildButton");
 const upgradeButton = document.querySelector("#upgradeButton");
 
-function updateScreen() {
+function updateGame() {
   stoneText.textContent = Math.floor(stone);
-  floorsText.textContent = floors;
-  mineLevelText.textContent = mineLevel;
+  floorLabel.textContent = `Строим этаж ${floors + 1}`;
+  progressBar.style.width = `${Math.min(stone * 10, 100)}%`;
 
   buildButton.disabled = stone < 10;
   upgradeButton.disabled = stone < 25;
 }
 
+document.querySelector("#startButton").addEventListener("click", () => {
+  menu.classList.add("hidden");
+  gameScreen.classList.remove("hidden");
+  updateGame();
+});
+
+document.querySelector("#menuButton").addEventListener("click", () => {
+  gameScreen.classList.add("hidden");
+  menu.classList.remove("hidden");
+});
+
+document.querySelector("#aboutButton").addEventListener("click", () => {
+  menuMessage.textContent = "Добывай камень, улучшай шахту и строй высокую башню!";
+});
+
+document.querySelector("#marketButton").addEventListener("click", () => {
+  gameMessage.textContent = "Магазин скоро откроется!";
+});
+
+document.querySelector("#boostButton").addEventListener("click", () => {
+  gameMessage.textContent = `Уровень шахты: ${mineLevel}. Улучшение стоит 25 камня.`;
+});
+
+document.querySelector("#soundButton").addEventListener("click", (event) => {
+  const button = event.currentTarget;
+  button.textContent = button.textContent === "🔊" ? "🔇" : "🔊";
+});
+
+document.querySelector("#languageButton").addEventListener("click", () => {
+  menuMessage.textContent = "Пока доступен только русский язык.";
+});
+
 mineButton.addEventListener("click", () => {
   stone += mineLevel;
-  message.textContent = `Ты добыл ${mineLevel} камня. Отличная работа!`;
-  updateScreen();
+  gameMessage.textContent = `Добыто камня: ${mineLevel}.`;
+  updateGame();
 });
 
 buildButton.addEventListener("click", () => {
@@ -35,11 +71,11 @@ buildButton.addEventListener("click", () => {
 
   const floor = document.createElement("div");
   floor.className = "floor";
-  floor.textContent = "🪟";
+  floor.title = `Этаж ${floors}`;
   tower.appendChild(floor);
 
-  message.textContent = `Построен этаж ${floors}!`;
-  updateScreen();
+  gameMessage.textContent = `Построен этаж ${floors}!`;
+  updateGame();
 });
 
 upgradeButton.addEventListener("click", () => {
@@ -47,14 +83,13 @@ upgradeButton.addEventListener("click", () => {
 
   stone -= 25;
   mineLevel += 1;
-  message.textContent = `Шахта улучшена! Теперь добывает ${mineLevel} камня за раз.`;
-  updateScreen();
+  gameMessage.textContent = `Шахта улучшена: теперь добывает ${mineLevel} камня за раз.`;
+  updateGame();
 });
 
 setInterval(() => {
   stone += mineLevel;
-  updateScreen();
+  updateGame();
 }, 2000);
 
-updateScreen();
-
+updateGame();
