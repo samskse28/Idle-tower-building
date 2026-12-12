@@ -1,1 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Башня мечты</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <h1>Башня мечты</h1>
+    <p class="subtitle">Добывай камень и строй выше!</p>
+
+    <section class="stats">
+      <div>🪨 Камень: <strong id="stone">0</strong></div>
+      <div>🏗️ Этажи: <strong id="floors">0</strong></div>
+      <div>⛏️ Шахта: <strong id="mineLevel">1</strong></div>
+    </section>
+
+    <section class="scene">
+      <div class="cloud cloud-one">☁️</div>
+      <div class="cloud cloud-two">☁️</div>
+      <div id="tower" class="tower"></div>
+      <div class="ground"></div>
+    </section>
+
+    <section class="buttons">
+      <button id="mineButton">⛏️ Добыть камень</button>
+      <button id="buildButton">🧱 Построить этаж — 10 камня</button>
+      <button id="upgradeButton">⚙️ Улучшить шахту — 25 камня</button>
+    </section>
+
+    <p id="message" aria-live="polite">Шахта добывает 1 камень каждые 2 секунды.</p>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
 
